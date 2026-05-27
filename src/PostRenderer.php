@@ -41,12 +41,15 @@ final class PostRenderer implements PostRendererInterface
             Meta::tag()->name('fb:app_id')->content($this->facebook->getAppId())->render(),
         ]);
 
+        $description = $postGraph->getDescription();
+        $description = preg_replace('/[^a-z-A-Z-0-9\s]+/', '', $description);
+
         $writer = new Writer();
         $writer->clear();
         $writer->append(Writer::OG_URL, $postGraph->getUrl());
         $writer->append(Writer::OG_TYPE, $postGraph->getType());
         $writer->append(Writer::OG_TITLE, $postGraph->getTitle());
-        $writer->append(Writer::OG_DESCRIPTION, $postGraph->getDescription());
+        $writer->append(Writer::OG_DESCRIPTION, $description);
         $writer->append(Writer::OG_IMAGE, $postGraph->getImageUrl());
 
         return implode(PHP_EOL, [
